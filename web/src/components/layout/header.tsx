@@ -8,15 +8,15 @@ import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
-  { key: "timeline", href: "/timeline" },
+  { key: "reference", href: "/reference" },
   { key: "compare", href: "/compare" },
-  { key: "layers", href: "/layers" },
 ] as const;
 
 const LOCALES = [
   { code: "en", label: "EN" },
   { code: "zh", label: "中文" },
   { code: "ja", label: "日本語" },
+  { code: "vi", label: "Tiếng Việt" },
 ];
 
 export function Header() {
