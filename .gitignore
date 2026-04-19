@@ -195,6 +195,7 @@ cython_debug/
 .task_outputs/
 .tasks/
 .teams/
+.coding-deepgent/
 
 # Ruff stuff:
 .ruff_cache/
@@ -218,6 +219,7 @@ __marimo__/
 web/node_modules/
 web/.next/
 web/out/
+coding-deepgent/frontend/cli/node_modules/
 .vercel
 .env*.local
 test_providers.py
@@ -225,3 +227,4 @@ test_providers.py
 # Internal analysis artifacts (not learning material)
 analysis/
 analysis_progress.md
+.omx/
