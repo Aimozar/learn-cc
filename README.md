@@ -235,65 +235,58 @@ Treat the team JSONL mailbox protocol in this repo as a teaching implementation,
 git clone https://github.com/shareAI-lab/learn-claude-code
 cd learn-claude-code
 pip install -r requirements.txt
-cp .env.example .env   # Edit .env with your ANTHROPIC_API_KEY
-
-python agents/s01_agent_loop.py       # Start here
-python agents/s12_worktree_task_isolation.py  # Full progression endpoint
-python agents/s_full.py               # Capstone: all mechanisms combined
+cp .env.example .env
 ```
 
-### Web Platform
-
-Interactive visualizations, step-through diagrams, source viewer, and documentation.
+Then configure `ANTHROPIC_API_KEY` or a compatible endpoint in `.env`, and run:
 
 ```sh
-cd web && npm install && npm run dev   # http://localhost:3000
+python agents/s01_agent_loop.py
+python agents/s18_worktree_task_isolation.py
+python agents/s19_mcp_plugin.py
+python agents/s_full.py
 ```
 
-## Learning Path
+Suggested order:
 
-```
-Phase 1: THE LOOP                    Phase 2: PLANNING & KNOWLEDGE
-==================                   ==============================
-s01  The Agent Loop          [1]     s03  TodoWrite               [5]
-     while + stop_reason                  TodoManager + nag reminder
-     |                                    |
-     +-> s02  Tool Use            [4]     s04  Subagents            [5]
-              dispatch map: name->handler     fresh messages[] per child
-                                              |
-                                         s05  Skills               [5]
-                                              SKILL.md via tool_result
-                                              |
-                                         s06  Context Compact      [5]
-                                              3-layer compression
+1. Run `s01` and make sure the minimal loop really works.
+2. Read `s00`, then move through `s01 -> s11` in order.
+3. Only after the single-agent core plus its control plane feel stable, continue into `s12 -> s19`.
+4. Read `s_full.py` last, after the mechanisms already make sense separately.
 
-Phase 3: PERSISTENCE                 Phase 4: TEAMS
-==================                   =====================
-s07  Tasks                   [8]     s09  Agent Teams             [9]
-     file-based CRUD + deps graph         teammates + JSONL mailboxes
-     |                                    |
-s08  Background Tasks        [6]     s10  Team Protocols          [12]
-     daemon threads + notify queue        shutdown + plan approval FSM
-                                          |
-                                     s11  Autonomous Agents       [14]
-                                          idle cycle + auto-claim
-                                     |
-                                     s12  Worktree Isolation      [16]
-                                          task coordination + optional isolated execution lanes
+## How To Read Each Chapter
 
-                                     [N] = number of tools
-```
+Each chapter is easier to absorb if you keep the same reading rhythm:
 
-## Architecture
+1. what problem appears without this mechanism
+2. what the new concept means
+3. what the smallest correct implementation looks like
+4. where the state actually lives
+5. how it plugs back into the loop
+6. where to stop first, and what can wait until later
 
-```
+If you keep asking:
+
+- "Is this core mainline or just a side detail?"
+- "Where does this state actually live?"
+
+go back to:
+
+- [`docs/en/teaching-scope.md`](./docs/en/teaching-scope.md)
+- [`docs/en/data-structures.md`](./docs/en/data-structures.md)
+- [`docs/en/entity-map.md`](./docs/en/entity-map.md)
+
+## Repository Structure
+
+```text
 learn-claude-code/
-|
-|-- agents/                        # Python reference implementations (s01-s12 + s_full capstone)
-|-- docs/{en,zh,ja}/               # Mental-model-first documentation (3 languages)
-|-- web/                           # Interactive learning platform (Next.js)
-|-- skills/                        # Skill files for s05
-+-- .github/workflows/ci.yml      # CI: typecheck + build
+├── agents/              # runnable Python reference implementations per chapter
+├── docs/zh/             # Chinese mainline docs
+├── docs/en/             # English docs
+├── docs/ja/             # Japanese docs
+├── skills/              # skill files used in s05
+├── web/                 # web teaching platform
+└── requirements.txt
 ```
 
 ## Documentation
